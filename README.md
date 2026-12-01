@@ -8,10 +8,10 @@ https://github.com/user-attachments/assets/1c5d1421-4584-4f98-b0a0-ae40302be541
 ## Blender Armature
 <img width="1911" height="1029" alt="Screenshot 2026-11-24 133931" src="https://github.com/user-attachments/assets/e15d6296-5e1e-4adc-87de-8f0d860f45aa" />
 
-## Blender Animation Esulation
+## Blender Animation Flexing
 <img width="1903" height="1009" alt="Screenshot 2026-11-24 133858" src="https://github.com/user-attachments/assets/03f6611d-3bc1-4439-b9c8-2ee6ef7d32e7" />
 
-## Blender Animation Flexing
+## Blender Animation Esulation
 <img width="1903" height="980" alt="Screenshot 2026-11-24 133841" src="https://github.com/user-attachments/assets/f0bd1fda-34bc-4055-9dab-58f519a0dfec" />
 
 ## Unity Animation State Machiene (ASM)
