@@ -35,6 +35,152 @@ The system also allows the player to switch between animated movement and ragdol
 This makes the character capable of switching between normal animation and realistic physics-based reactions.
 <img width="1917" height="1009" alt="Screenshot 2026-12-01 192745" src="https://github.com/user-attachments/assets/2de2d743-02de-474e-b2b6-705de295bc16" />
 
+1. OnRagdoll() method
+public void OnRagdoll()
+{
+    animator.SetTrigger("R key");
+    ActivateRagdoll();
+    print("Ragdoll ON!");
+}
+
+This method is called when the player activates the ragdoll action.
+- SetTrigger("R key") activates the corresponding Animator trigger.
+- ActivateRagdoll() switches the character into or out of ragdoll mode.
+- print() displays a message in Unity's Console to confirm that the function was called.
+
+
+2. ActivateRagdoll() method
+This is the main method responsible for switching between animation and physics.
+public void ActivateRagdoll()
+{
+    if (isRagdoll == false)
+    {
+        isRagdoll = true;
+        animator.enabled = false;
+        SetRagdoll(true);
+    }
+    else
+    {
+        isRagdoll = false;
+        animator.enabled = true;
+        SetRagdoll(false);
+    }
+}
+
+It checks whether ragdoll mode is currently active.
+- If it is inactive, the method activates ragdoll physics and disables the Animator.
+- If it is already active, the method restores the animation system and disables ragdoll physics.
+This allows the player to toggle between the two modes.
+
+
+3. SetRagdoll() method
+This method controls the physics components of the character.
+void SetRagdoll(bool enabled)
+{
+    foreach (Rigidbody rb in ragdollBodies)
+    {
+        rb.isKinematic = !enabled;
+
+        if(enabled)
+        {
+            rb.linearVelocity = characterController.velocity;
+        }
+    }
+}
+[Uploading RagdollController.cs…]()
+using StarterAssets;
+using UnityEngine;
+using UnityEngine.Audio;
+public class RagdollController : MonoBehaviour
+{
+    public Animator animator;
+
+    private CharacterController characterController;
+
+    public ThirdPersonController thirdPersonController;
+    public Rigidbody[] ragdollBodies;
+    public Collider[] ragdollColliders;
+    public AudioSource audioSource;
+    public AudioClip ragdollSound;
+
+    private bool isRagdoll = false;
+
+    void Start()
+    {
+        characterController = gameObject.GetComponent<CharacterController>();
+        SetRagdoll(false);
+    }
+
+    void Update()
+    {
+        
+    }
+
+    public void OnRagdoll()
+    {
+        animator.SetTrigger("R key");
+        ActivateRagdoll();
+        print("Ragdoll ON!");
+    }
+
+    public void ActivateRagdoll()
+    {
+        if (isRagdoll == false)
+        {
+            isRagdoll = true;
+
+            animator.enabled = false;
+
+            SetRagdoll(true);
+
+            if (audioSource != null && ragdollSound != null)
+            {
+                audioSource.PlayOneShot(ragdollSound);
+            }
+        }
+        else
+        {
+            isRagdoll = false;
+
+            animator.enabled = true;
+
+            SetRagdoll(false);
+        }
+
+        
+    }
+
+    void SetRagdoll(bool enabled)
+    {
+        foreach (Rigidbody rb in ragdollBodies)
+        {
+            rb.isKinematic = !enabled;
+
+            if(enabled)
+            {
+                rb.linearVelocity = characterController.velocity;
+            }
+        }
+
+        foreach (Collider col in ragdollColliders)
+        {
+            col.enabled = enabled;
+        }
+
+        thirdPersonController.enabled = !enabled;
+
+        animator.enabled = !enabled;
+
+        characterController.enabled = !enabled;
+
+        if (audioSource != null && ragdollSound != null)
+        {
+            audioSource.PlayOneShot(ragdollSound);
+        }
+    }
+}
+
+
 ## Unity Audio System
 I implemented audio effects in Unity to make the character's actions more interactive and immersive. I used an AudioSource component to play imported sound files at specific moments during gameplay.
 In my RagdollController script, I assigned an AudioClip containing a ragdoll sound. When ragdoll mode is activated, Unity plays the sound using the PlayOneShot() method. This allows the sound to play without interrupting other audio.
